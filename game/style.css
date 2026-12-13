@@ -1,0 +1,38 @@
+/* Lantern Tide page shell: a harbour-board frame around the 1280x720 stage. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #10222e;
+  background-image: radial-gradient(1100px 620px at 50% 38%, #1d3d4e 0%, #10222e 62%, #0a1821 100%);
+}
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 14px;
+  font-family: Georgia, "Times New Roman", serif;
+}
+#wrap { line-height: 0; }
+#game {
+  width: min(1280px, calc(100vw - 28px));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 3px #3a2a1c, 0 0 0 6px #6b4c2c;
+  cursor: crosshair;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#game:focus-visible { box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 0 3px #f4c95d, 0 0 0 6px #6b4c2c; }
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
